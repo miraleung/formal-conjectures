@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Ws38.Bridge
+import FormalConjectures.ErdosProblems.Ws38.MainRigidity
 
 /-!
 # Erdős Problem 706
@@ -50,12 +52,12 @@ and [705](https://www.erdosproblems.com/705).
 Here $L(r)\leq r^{O(1)}$ is read as: there is $C$ with $\chi(G)\leq r^C$ for all large $r$. Small
 $r$ must be excluded, since $L(1)\geq 5 > 1^C$.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52]
 theorem erdos_706 :
-    ∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
+    ¬ (∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
       (∀ a ∈ A, 0 < a) →
       (SimpleGraph.DistancePlaneGraph (A : Set ℝ) (P : Set ℝ²)).chromaticNumber ≤
-        (r ^ C : ℕ) := by
-  sorry
+        (r ^ C : ℕ)) :=
+  Erdos706.Ws38.not_erdos_706_of_haar_rigidity Erdos706.Ws38.wild_haar_rigidity
 
 end Erdos706
