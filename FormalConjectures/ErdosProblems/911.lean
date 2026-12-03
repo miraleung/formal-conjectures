@@ -16,6 +16,12 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Ws44PolyRed
+import FormalConjectures.ErdosProblems.Ws44LocalSparsity
+import FormalConjectures.ErdosProblems.Ws44EntropyBlocks
+import FormalConjectures.ErdosProblems.Ws44NarrowDegree
+import FormalConjectures.ErdosProblems.Ws44Incidence
+import FormalConjectures.ErdosProblems.Ws44Main
 
 /-!
 # Erdős Problem 911
@@ -43,12 +49,17 @@ $$\hat{R}(G) > f(C) e?$$
 Here $\hat{R}(G)$ is `sizeRamsey G G`, and $G$ has at least one vertex (for $n = 0$ the
 inequality fails trivially).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_911 :
     ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧
       ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →
         C * n ≤ (G.edgeSet.ncard : ℝ) →
-          f C * G.edgeSet.ncard < (sizeRamsey G G : ℝ) := by
-  sorry
+          f C * G.edgeSet.ncard < (sizeRamsey G G : ℝ) :=
+  Erdos911Ws44.erdos_911_assembled
+    Erdos911Ws44.poly_degree_reduction
+    Erdos911Ws44.local_sparsity_reduction
+    Erdos911Ws44.refined_class_diversity_exists
+    Erdos911Ws44.narrow_degree_sizeRamsey_of_local_density
+    Erdos911Ws44.incidence_exact_right_degree_sizeRamsey
 
 end Erdos911
