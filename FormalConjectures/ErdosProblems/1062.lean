@@ -16,6 +16,10 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Erdos1062Grid
+import FormalConjectures.ErdosProblems.Erdos1062Bridge1
+import FormalConjectures.ErdosProblems.Erdos1062LowerBridge
+import FormalConjectures.ErdosProblems.Erdos1062SubspaceProof
 
 /-!
 # Erdős Problem 1062
@@ -45,10 +49,16 @@ noncomputable def f (n : ℕ) : ℕ :=
 
 /-- Erdős asked whether the limiting density `f n / n` exists and, if so, whether it is
 irrational. -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_1062.parts.ii :
     ∃ l, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 l) ∧ Irrational l := by
-  sorry
+  refine ⟨Erdos1062Grid.c, ?_,
+    Erdos1062Bridge1.irrational_c_of_subspace Erdos1062.threePlaceSubspaceHypothesis_proof⟩
+  refine Erdos1062Grid.theorem_1_2.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop 1] with n hn
+  have hEq : Erdos1062Grid.U n = f n :=
+    Nat.le_antisymm (Erdos1062LowerBridge.U_le_f n hn) (Erdos1062Grid.proposition_3_3 hn)
+  rw [hEq]
 
 /-- The interval `[⌊n/3⌋, n]` is fork-free, and therefore `f n` is at least `⌈2n / 3⌉`. -/
 @[category research solved, AMS 11]
