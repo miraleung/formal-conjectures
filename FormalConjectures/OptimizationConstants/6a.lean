@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.OptimizationConstants.Ws48Bridge
 
 /-!
 # Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture
@@ -84,8 +85,8 @@ theorem c6a_lower_bound : 0.38271 ≤ C6a := by
   sorry
 
 /-- Can the best known lower bound $0.38271$ of [L2023] be improved? -/
-@[category research open, question, AMS 5]
+@[category research solved, AMS 5]
 theorem c6a_lower_bound_improved : 0.38272 < C6a := by
-  sorry
+  exact Ws48.c6a_lower_bound_improved_proof
 
 end Constant6a
