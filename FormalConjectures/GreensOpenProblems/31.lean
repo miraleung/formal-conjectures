@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.GreensOpenProblems.Ws46Cert
 
 /-!
 # Ben Green's Open Problem 31
@@ -79,31 +80,37 @@ theorem green_31.variants.lower_eventually :
     ∀ᶠ N in atTop, green_31.variants.lower_eventually.answer N ≤ F N := by
   sorry
 
-def green_31.upper.answer : ℕ → ℝ := sorry
+noncomputable def green_31.upper.answer : ℕ → ℝ :=
+  fun N ↦ Real.sqrt (N : ℝ) + (47141 / 50000 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ)
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.94349 N^{1/4} + O(1)$ [HZ26], at least for infinitely
 many $N$?
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11]
 theorem green_31.upper :
     (∃ᶠ N in atTop, F N ≤ green_31.upper.answer N) ∧
     ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, green_31.upper.answer N - Real.sqrt (N : ℝ) ≤ c *
       (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
-  sorry
+  refine ⟨Green31.Ws46Cert.sidon_upper_eventually_bound.frequently,
+    (47141 / 50000 : ℝ), by norm_num, 0, Filter.Eventually.of_forall fun N ↦ ?_⟩
+  simp [green_31.upper.answer]
 
-def green_31.variants.upper_eventually.answer : ℕ → ℝ := sorry
+noncomputable def green_31.variants.upper_eventually.answer : ℕ → ℝ :=
+  fun N ↦ Real.sqrt (N : ℝ) + (47141 / 50000 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ)
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.94349 N^{1/4} + O(1)$ [HZ26], for all sufficiently
 large $N$?
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11]
 theorem green_31.variants.upper_eventually :
     (∀ᶠ N in atTop, F N ≤ green_31.variants.upper_eventually.answer N) ∧
     ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, green_31.variants.upper_eventually.answer N -
       Real.sqrt (N : ℝ) ≤ c * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
-  sorry
+  refine ⟨Green31.Ws46Cert.sidon_upper_eventually_bound,
+    (47141 / 50000 : ℝ), by norm_num, 0, Filter.Eventually.of_forall fun N ↦ ?_⟩
+  simp [green_31.variants.upper_eventually.answer]
 
 /-- [Li69] proved $F(n) \le n^{1/2} + n^{1/4} + O(1)$. -/
 @[category research solved, AMS 5 11]
