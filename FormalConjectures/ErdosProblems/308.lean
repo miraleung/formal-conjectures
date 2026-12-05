@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Ws53Bridge
 
 /-!
 # Erdős Problem 308
@@ -110,9 +111,9 @@ Is it true that, for every $N\geq 1$, the set of integers representable as the s
 unit fractions with denominators from $\{1,\ldots,N\}$ has the shape $\{1,\ldots,m\}$ for some
 $m$?
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_308.variants.all_N :
     ∀ N ≥ 1, ∃ m, representable N = Set.Icc 1 m := by
-  sorry
+  exact Erdos308Ws53Bridge.erdos_308_all_N
 
 end Erdos308
