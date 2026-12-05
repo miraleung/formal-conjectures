@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Ws54Assembly
 
 /-!
 # Erdős Problem 1201
@@ -43,12 +44,12 @@ Is it true that for every $\epsilon,\eta>0$ there exists a $k$ such that the den
 for which $P(n(n+1)\cdots(n+k))>n^{1-\epsilon}$ is at least $1-\eta$ (where $P(m)$ is the greatest
 prime divisor of $m$)?
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_1201 :
     ∀ ε > 0, ∀ η > 0, ∃ k : ℕ,
       atTop.liminf (fun x : ℕ ↦
         (((count (· ∈ Erdos1201Set ε k) x : ℝ) / (x : ℝ)) : EReal)) ≥ (1 - η : EReal) := by
-  sorry
+  exact Ws54.erdos_1201_proof
 
 open scoped Classical in
 /--
@@ -59,6 +60,6 @@ theorem erdos_1201.variants.epsilon_half :
     ∀ η > 0, ∃ k : ℕ,
       atTop.liminf (fun x : ℕ ↦
         (((count (· ∈ Erdos1201Set (1 / 2 : ℝ) k) x : ℝ) / (x : ℝ)) : EReal)) ≥ (1 - η : EReal) := by
-  sorry
+  exact erdos_1201 (1 / 2 : ℝ) (by norm_num)
 
 end Erdos1201
