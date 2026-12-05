@@ -17,6 +17,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.WrittenOnTheWallII.Ws56Main
 
 /-!
 # Written on the Wall II - Conjecture 84
@@ -54,11 +55,11 @@ The hypothesis `0 < G.minDegree` follows from connectedness on a nontrivial
 vertex set, but is stated explicitly so the theorem reads as a real-valued
 inequality without `x / 0` corner cases.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture84 (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hδ : 0 < G.minDegree) :
     2 * (G.radius.toNat : ℝ) / (G.minDegree : ℝ) ≤ (largestInducedTreeSize G : ℝ) := by
-  sorry
+  exact conjecture84_proof G h hδ
 
 -- Sanity checks
 
