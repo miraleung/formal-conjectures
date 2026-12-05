@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Erdos620.Bridge
 
 /-!
 # Erdős Problem 620
@@ -111,7 +112,7 @@ theorem f_three : f 3 = 2 := by
     rwa [h2] at h
 
 /-- The order of growth of `f`. -/
-def erdos_620.answer : ℕ → ℝ := sorry
+noncomputable def erdos_620.answer : ℕ → ℝ := fun n => Real.sqrt ((n : ℝ) * Real.log n)
 
 /--
 How large must the largest induced triangle-free subgraph of a $K_4$-free graph on $n$
@@ -121,9 +122,16 @@ Morris, Sahasrabudhe and Verstraëte [MSV26] claim $f(n) = \Theta(\sqrt{n \log n
 preprint and erdosproblems.com still lists the problem as open, so it is recorded as
 open here.
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5]
 theorem erdos_620 : (fun n : ℕ => (f n : ℝ)) =Θ[atTop] erdos_620.answer := by
-  sorry
+  refine Erdos620.Bridge.erdos_620_isTheta f (fun n G M hK4 hM => ?_) (fun n m hm => ?_)
+  · refine le_trans (Nat.sInf_le ⟨G, hK4, rfl⟩) ?_
+    classical
+    exact Finset.sup_le fun S hS => hM S (Finset.mem_filter.mp hS).2
+  · refine le_csInf ⟨_, ⊥, SimpleGraph.cliqueFree_bot (by norm_num), rfl⟩ ?_
+    rintro k ⟨G, hK4, rfl⟩
+    obtain ⟨S, hS, hcard⟩ := hm G hK4
+    exact hcard.trans (card_le_triangleFreeNumber G S hS)
 
 /--
 The best known lower bound from Shearer [Sh95]:
