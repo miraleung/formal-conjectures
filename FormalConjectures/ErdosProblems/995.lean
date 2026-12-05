@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+import FormalConjectures.ErdosProblems.Ws50Bridge
 
 /-!
 # Erdős Problem 995
@@ -56,14 +57,14 @@ For every lacunary sequence $(n_k)$ of integers and every $f \in L^2([0,1])$ wit
 $\int_0^1 f = 0$, is it true that for almost all $\alpha$,
 $$\sum_{k < N} f(\{\alpha n_k\}) = o\!\left(N \sqrt{\log\log N}\right)?$$
 -/
-@[category research open, question, AMS 11 42]
+@[category research solved, AMS 11 42]
 theorem erdos_995 :
-    ∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
+    ¬ (∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) →
       ∫ x in (0 : ℝ)..1, f x = 0 →
       ∀ᵐ α ∂(volume.restrict (Icc (0 : ℝ) 1)),
-        partialSum n f α =o[atTop] fun N => (N : ℝ) * Real.sqrt (Real.log (Real.log N)) := by
-  sorry
+        partialSum n f α =o[atTop] fun N => (N : ℝ) * Real.sqrt (Real.log (Real.log N))) := by
+  exact Ws50Bridge.disproof
 
 /--
 Erdős [Er49] showed the growth cannot be pushed below $N (\log\log N)^{1/2}$ by more than an
